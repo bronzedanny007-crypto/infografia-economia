@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura de los Mercados - Infografía</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065A82;
+            --secondary: #1C7293;
+            --accent: #02C39A;
+            --dark: #1E2761;
+            --text: #2C3E50;
+            --light-bg: #F5F5F5;
+            --white: #FFFFFF;
+            --card-bg: #E8F4F8;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #E8F4F8 0%, #F5F5F5 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(2, 195, 154, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .header .subtitle {
+            font-size: 1.4em;
+            color: var(--accent);
+            font-weight: 600;
+            animation: slideInLeft 0.6s ease-out 0.2s both;
+        }
+
+        .header .description {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 20px;
+            max-width: 800px;
+            animation: slideInLeft 0.6s ease-out 0.4s both;
+        }
+
+        /* Content */
+        .content {
+            padding: 60px 50px;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2em;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 3px;
+        }
+
+        /* Agentes económicos */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .agent-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--card-bg) 100%);
+            border-radius: 15px;
+            padding: 35px;
+            border: 3px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: cardFadeIn 0.6s ease-out both;
+        }
+
+        .agent-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .agent-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .agent-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(6, 90, 130, 0.2);
+            border-color: var(--accent);
+        }
+
+        .agent-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .agent-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .agent-card h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .agent-card .role {
+            background: var(--accent);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .agent-card p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .agent-card ul {
+            margin-top: 15px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .agent-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95em;
+        }
+
+        .agent-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Interacción del mercado */
+        .market-flow {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .market-flow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(2, 195, 154, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .market-flow h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2em;
+            color: var(--white);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+            margin-top: 40px;
+        }
+
+        .flow-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .flow-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .flow-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .flow-item h4 {
+            color: var(--accent);
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .flow-item p {
+            color: var(--white);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .arrow {
+            font-size: 2.5em;
+            color: var(--accent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Leyes del mercado */
+        .laws-section {
+            margin: 50px 0;
+        }
+
+        .laws-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .law-card {
+            background: var(--white);
+            border-left: 5px solid var(--secondary);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .law-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateX(5px);
+        }
+
+        .law-card .law-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .law-card h3 {
+            color: var(--secondary);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-family: 'Merriweather', serif;
+        }
+
+        .law-card p {
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .law-card .highlight {
+            background: linear-gradient(120deg, var(--card-bg) 0%, var(--card-bg) 100%);
+            background-size: 100% 3px;
+            background-repeat: no-repeat;
+            background-position: 0 100%;
+            padding: 2px 0;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Conclusión */
+        .conclusion {
+            background: linear-gradient(135deg, var(--accent) 0%, #029B7E 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 50px 0;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion::before {
+            content: '💡';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5em;
+            opacity: 0.2;
+        }
+
+        .conclusion h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+        }
+
+        .conclusion p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 30px 50px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.95em;
+            opacity: 0.8;
+        }
+
+        .footer .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .header .subtitle {
+                font-size: 1.1em;
+            }
+
+            .content {
+                padding: 40px 25px;
+            }
+
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>Estructura de los Mercados</h1>
+                <p class="subtitle">Los Agentes Económicos y su Interacción</p>
+                <p class="description">
+                    Un mercado es el punto de encuentro donde consumidores, empresas y gobierno interactúan 
+                    para intercambiar bienes y servicios. Comprender esta dinámica es esencial para entender 
+                    cómo funciona la economía.
+                </p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Agentes Económicos -->
+            <h2 class="section-title">Los Agentes Económicos</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px; color: var(--text);">
+                Los tres principales actores que participan en cualquier economía de mercado son:
+            </p>
+
+            <div class="agents-grid">
+                <!-- Consumidores / Familias -->
+                <div class="agent-card">
+                    <span class="agent-icon">👨‍👩‍👧‍👦</span>
+                    <h3>Consumidores (Familias)</h3>
+                    <span class="role">DEMANDANTES</span>
+                    <p>
+                        Representan a las familias y hogares que demandan bienes y servicios para satisfacer 
+                        sus necesidades y deseos. Son también la fuerza laboral que ofrece su trabajo.
+                    </p>
+                    <ul>
+                        <li>Demandan bienes y servicios</li>
+                        <li>Ofrecen su fuerza de trabajo</li>
+                        <li>Toman decisiones de consumo</li>
+                        <li>Buscan maximizar su bienestar</li>
+                    </ul>
+                </div>
+
+                <!-- Empresas -->
+                <div class="agent-card">
+                    <span class="agent-icon">🏢</span>
+                    <h3>Empresas</h3>
+                    <span class="role">OFERENTES</span>
+                    <p>
+                        Son las unidades productivas que ofrecen bienes y servicios en el mercado. 
+                        Generan empleo e ingresos a través de su actividad productiva.
+                    </p>
+                    <ul>
+                        <li>Producen bienes y servicios</li>
+                        <li>Demandan trabajo y recursos</li>
+                        <li>Generan empleo e ingresos</li>
+                        <li>Buscan maximizar beneficios</li>
+                    </ul>
+                </div>
+
+                <!-- Gobierno -->
+                <div class="agent-card">
+                    <span class="agent-icon">🏛️</span>
+                    <h3>Gobierno (Sector Público)</h3>
+                    <span class="role">REGULADOR</span>
+                    <p>
+                        Regula y supervisa el mercado, estableciendo políticas económicas, 
+                        imponiendo impuestos y garantizando el funcionamiento eficiente del sistema.
+                    </p>
+                    <ul>
+                        <li>Establece políticas económicas</li>
+                        <li>Impone y recauda impuestos</li>
+                        <li>Regula el mercado</li>
+                        <li>Provee bienes públicos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interacción del mercado -->
+            <div class="market-flow">
+                <h2>⚙️ La Dinámica de Interacción en el Mercado</h2>
+                <div class="flow-diagram">
+                    <div class="flow-item">
+                        <div class="icon">💰</div>
+                        <h4>1. Decisiones de Consumo</h4>
+                        <p>Los consumidores deciden cómo gastar su dinero según necesidades y preferencias</p>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="flow-item">
+                        <div class="icon">📊</div>
+                        <h4>2. Demanda de Bienes</h4>
+                        <p>Estas decisiones afectan directamente la demanda de productos en el mercado</p>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="flow-item">
+                        <div class="icon">🏭</div>
+                        <h4>3. Ajuste de Producción</h4>
+                        <p>Las empresas ajustan su producción y oferta para satisfacer la demanda</p>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="flow-item">
+                        <div class="icon">👷</div>
+                        <h4>4. Generación de Empleo</h4>
+                        <p>Mayor producción genera mayor necesidad de empleo y recursos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leyes del mercado -->
+            <div class="laws-section">
+                <h2 class="section-title">Principios Fundamentales del Mercado</h2>
+
+                <div class="laws-grid">
+                    <div class="law-card">
+                        <div class="law-icon">⚖️</div>
+                        <h3>Ley de Oferta y Demanda</h3>
+                        <p>
+                            A medida que <span class="highlight">la demanda de un bien aumenta</span>, 
+                            su precio tiende a subir, incentivando a las empresas a producir más. 
+                            El equilibrio se alcanza cuando la cantidad ofrecida iguala la cantidad demandada.
+                        </p>
+                    </div>
+
+                    <div class="law-card">
+                        <div class="law-icon">🔄</div>
+                        <h3>Interdependencia Circular</h3>
+                        <p>
+                            Los consumidores son también <span class="highlight">trabajadores</span>. 
+                            Si las familias gastan más, aumenta la demanda, lo que lleva a mayor producción 
+                            y mayor necesidad de empleo, creando un ciclo virtuoso.
+                        </p>
+                    </div>
+
+                    <div class="law-card">
+                        <div class="law-icon">🎯</div>
+                        <h3>Intervención Gubernamental</h3>
+                        <p>
+                            El gobierno puede <span class="highlight">influir en la economía</span> mediante 
+                            políticas fiscales (impuestos, gasto público) y monetarias (tasas de interés), 
+                            buscando garantizar eficiencia y equidad.
+                        </p>
+                    </div>
+
+                    <div class="law-card">
+                        <div class="law-icon">📈</div>
+                        <h3>Fallos del Mercado</h3>
+                        <p>
+                            El mercado no siempre asigna recursos eficientemente por sí solo. 
+                            Existen <span class="highlight">externalidades y poder de mercado</span> 
+                            que requieren intervención para garantizar la eficiencia y las consideraciones de equidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusión -->
+            <div class="conclusion">
+                <h2>💼 Importancia para las Empresas</h2>
+                <p>
+                    Comprender la estructura del mercado y la interacción entre agentes económicos es 
+                    fundamental para la toma de decisiones empresariales. Las variables macroeconómicas 
+                    (inflación, desempleo, crecimiento) afectan directamente el entorno en que operan las empresas. 
+                    Analizar el ambiente externo permite identificar amenazas y oportunidades cruciales 
+                    para la formulación de proyectos y estrategias empresariales exitosas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>
+                <span class="highlight">Capítulo 3: Economía, empresa y nación</span> | 
+                Actividad No. 2 - Conceptualización | 
+                UTS Virtual
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos que deben animarse
+        document.querySelectorAll('.agent-card, .law-card, .flow-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Efecto parallax suave en el header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
